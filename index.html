@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEED \ WANT — Black Friday 2026</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- =====================================
+         S1: Storefront
+    ====================================== -->
+    <div id="storefront">
+
+        <!-- Announcement Bar -->
+        <div id="announcement">
+            BLACK FRIDAY — 40% OFF EVERYTHING
+        </div>
+
+        <!-- Navigation -->
+        <header id="header">
+            <a href="#" id="logo">
+                NEED \ WANT
+            </a>
+
+            <nav>
+                <button class="shop-trigger" id="shop-button">
+                    SHOP
+                </button>
+                <button class="shop-trigger" id="about-button">
+                    ABOUT
+                </button>
+                <button class="shop-trigger" id="bag-button">
+                    BAG (<span id="cart-count">0</span>)
+                </button>
+                <button id="sound-button" aria-pressed="true">
+                  SOUND: ON
+                </button>
+            </nav>
+
+        </header>
+
+        <main>
+            <!-- Campaign / Hero Section -->
+            <section id="hero">
+                <div class="hero-image">
+                    <img src="images/campaign.jpg"
+                         alt="Black Friday editorial campaign">
+                </div>
+
+                <div class="hero-content">
+                    <p class="eyebrow">
+                        BLACK FRIDAY / 2026
+                    </p>
+                    <h1>
+                        EVERYTHING<br>
+                        MUST GO.
+                    </h1>
+                    <p class="hero-description">
+                        Everything you want.<br>
+                        Everything you never knew you needed.
+                    </p>
+                    <button class="shop-trigger primary-button"
+                            id="explore-button">
+                        SHOP THE COLLECTION
+                    </button>
+                </div>
+            </section>
+
+            <!-- Promotional Message -->
+            <section id="promotion">
+                <p>MORE FOR LESS.</p>
+                <h2>40% OFF EVERYTHING.</h2>
+                <p>
+                    No exclusions. No compromises.
+                    No reason not to.
+                </p>
+                <button class="shop-trigger primary-button">
+                    DISCOVER MORE
+                </button>
+            </section>
+
+            <!-- Product Collection -->
+            <section id="collection">
+                <div class="section-heading">
+                    <h2>THE ESSENTIALS.</h2>
+                    <p>THE BLACK FRIDAY EDIT / 01–06</p>
+                </div>
+                <div class="product-grid">
+
+                    <!-- Product 01 -->
+                    <article class="product">
+                        <div class="product-image">
+                            <img src="images/tee.jpg"
+                                 alt="White cotton T-shirt">
+                            <span class="discount">-40%</span>
+                        </div>
+                        <div class="product-information">
+                            <h3>01. THE ESSENTIAL TEE</h3>
+                            <p class="product-price">
+                                <s>$95.00</s>
+                                $57.00
+                            </p>
+                        </div>
+                        <button class="shop-trigger add-to-bag"
+                                data-product="The Essential Tee"
+                                data-price="57">
+                            ADD TO BAG
+                        </button>
+                    </article>
+
+                    <!-- Product 02 -->
+                    <article class="product">
+                        <div class="product-image">
+                            <img src="images/bag.jpg"
+                                 alt="Black shoulder bag">
+                            <span class="discount">-40%</span>
+                        </div>
+                        <div class="product-information">
+                            <h3>02. THE EVERYDAY BAG</h3>
+                            <p class="product-price">
+                                <s>$315.00</s>
+                                $189.00
+                            </p>
+                        </div>
+                        <button class="shop-trigger add-to-bag"
+                                data-product="The Everyday Bag"
+                                data-price="189">
+                            ADD TO BAG
+                        </button>
+                    </article>
+
+                    <!-- Product 03 -->
+                    <article class="product">
+                        <div class="product-image">
+                            <img src="images/sunglasses.jpg"
+                                 alt="Black rectangular sunglasses">
+                            <span class="discount">-40%</span>
+                        </div>
+                        <div class="product-information">
+                            <h3>03. THE CLASSIC FRAMES</h3>
+                            <p class="product-price">
+                                <s>$115.00</s>
+                                $69.00
+                            </p>
+                        </div>
+                        <button class="shop-trigger add-to-bag"
+                                data-product="The Classic Frames"
+                                data-price="69">
+                            ADD TO BAG
+                        </button>
+                    </article>
+
+                    <!-- Product 04 -->
+                    <article class="product">
+                        <div class="product-image">
+                            <img src="images/hoodie.jpg"
+                                 alt="Oversized grey hoodie">
+                            <span class="discount">-40%</span>
+                        </div>
+                        <div class="product-information">
+                            <h3>04. THE COMFORT HOODIE</h3>
+                            <p class="product-price">
+                                <s>$250.00</s>
+                                $150.00
+                            </p>
+                        </div>
+
+                        <button class="shop-trigger add-to-bag"
+                                data-product="The Comfort Hoodie"
+                                data-price="150">
+                            ADD TO BAG
+                        </button>
+                    </article>
+
+                    <!-- Product 05 -->
+                    <article class="product">
+                        <div class="product-image">
+                            <img src="images/cap.jpg"
+                                 alt="Black baseball cap">
+                            <span class="discount">-40%</span>
+                        </div>
+                        <div class="product-information">
+                            <h3>05. THE DAILY CAP</h3>
+                            <p class="product-price">
+                                <s>$95.00</s>
+                                $57.00
+                            </p>
+                        </div>
+                        <button class="shop-trigger add-to-bag"
+                                data-product="The Daily Cap"
+                                data-price="57">
+                            ADD TO BAG
+                        </button>
+                    </article>
+
+                    <!-- Product 06 -->
+                    <article class="product">
+                        <div class="product-image">
+                            <img src="images/belt.jpg"
+                                 alt="Belt Bag">
+                            <span class="discount">-40%</span>
+                        </div>
+                        <div class="product-information">
+                            <h3>06. THE BELT BAG</h3>
+                            <p class="product-price">
+                                <s>$105.00</s>
+                                $63.00
+                            </p>
+                        </div>
+                        <button class="shop-trigger add-to-bag"
+                                data-product="The Belt Bag"
+                                data-price="63">
+                            ADD TO BAG
+                        </button>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Brand Statement -->
+            <section id="about">
+                <p class="eyebrow">
+                    OUR PHILOSOPHY
+                </p>
+                <h2>
+                    MORE IS MORE.
+                </h2>
+                <p>
+                    We believe that everyone deserves more.
+                    More choices. More possibilities.
+                    More of the things that make you, you.
+                </p>
+                <p>
+                    Because being yourself should never
+                    mean settling for less.
+                </p>
+                <button class="shop-trigger primary-button">
+                    FIND YOURSELF
+                </button>
+            </section>
+
+            <!-- Newsletter -->
+            <section id="newsletter">
+                <h2>DON'T MISS OUT.</h2>
+                <p>
+                    Be the first to discover what you need next.
+                </p>
+                <button class="shop-trigger primary-button">
+                    KEEP ME UPDATED
+                </button>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer id="footer">
+            <div class="footer-brand">
+                <h2>SHOP OUR SH*T.</h2>
+                <p>Designed for everyone. Made for you.</p>
+            </div>
+            <div class="footer-links">
+                <button class="shop-trigger">
+                    CUSTOMER CARE
+                </button>
+                <button class="shop-trigger">
+                    SHIPPING & RETURNS
+                </button>
+                <button class="shop-trigger">
+                    PRIVACY POLICY
+                </button>
+                <button class="shop-trigger">
+                    TERMS & CONDITIONS
+                </button>
+            </div>
+            <p class="copyright">
+                © SHOP OUR SH*T. 2026
+            </p>
+        </footer>
+    </div>
+
+    <!-- =====================================
+         S2–5: Advertising System
+    ====================================== -->
+    <!-- Dynamic Promotional Banner -->
+    <div id="urgent-banner" hidden>
+        <p id="urgent-message"></p>
+    </div>
+
+    <!-- Dynamically Generated Pop-Ups -->
+    <div id="popup-container"></div>
+
+    <!-- Full-Screen Advertising Overlay -->
+    <div id="chaos-overlay" hidden>
+        <div id="chaos-content"></div>
+    </div>
+
+    <!-- =====================================
+         S6: Aftermath
+    ====================================== -->
+    <section id="ending" hidden>
+        <div id="receipt">
+            <div class="receipt-header">
+                <h2>NEED \ WANT</h2>
+                <p>BLACK FRIDAY / 2026</p>
+                <p>TRANSACTION COMPLETE</p>
+            </div>
+            
+            <hr>
+            <div class="receipt-information" id="receipt-lines"></div>
+            <hr>
+
+            <div class="receipt-information">
+                <div class="receipt-row">
+                    <span>MERCHANDISE PURCHASED</span>
+                    <span id="receipt-items">0</span>
+                </div>
+
+                <div class="receipt-row">
+                    <span>MERCHANDISE TOTAL</span>
+                    <span id="receipt-spent">$0.00</span>
+                </div>
+
+                <div class="receipt-row">
+                    <span>ADVERTISEMENTS GENERATED</span>
+                    <span id="receipt-ads">0</span>
+                </div>
+
+                <div class="receipt-row">
+                    <span>ADVERTISEMENTS CLOSED</span>
+                    <span id="receipt-closed">0</span>
+                </div>
+
+                <div class="receipt-row">
+                    <span>AD OFFERS ACCEPTED</span>
+                    <span id="receipt-accepted">0</span>
+                </div>
+
+                <div class="receipt-row">
+                    <span>FORCED AD TRANSACTIONS</span>
+                    <span id="receipt-accidental">0</span>
+                </div>
+
+                <div class="receipt-row">
+                    <span>TIME CONSUMED</span>
+                    <span id="receipt-time">00:00</span>
+                </div>
+
+                <div class="receipt-row">
+                    <span>ENVIRONMENTAL COST</span>
+                    <span>NOT INCLUDED</span>
+                </div>
+
+                <div class="receipt-row">
+                    <span>HUMAN COST</span>
+                    <span>NOT INCLUDED</span>
+                </div>
+            </div>
+            
+            <hr>
+            <div class="receipt-total">
+                <span>TOTAL COST</span>
+                <strong>EVERYTHING.</strong>
+            </div>
+
+            <hr>
+            <div class="receipt-message">
+                <p>EVERYTHING MUST GO.</p>
+                <h2>INCLUDING YOU.</h2>
+                <p>THANK YOU FOR YOUR CONSUMPTION.</p>
+                <p>ALL SALES ARE FINAL.</p>
+            </div>
+
+            <div id="barcode"></div>
+
+        </div>
+
+        <button id="restart-button">
+            SHOP AGAIN?
+        </button>
+
+    </section>
+
+
+</body>
+
+</html>

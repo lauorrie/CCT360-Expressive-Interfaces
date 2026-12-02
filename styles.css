@@ -1,0 +1,1751 @@
+
+/* ========================================
+   01. Global style
+======================================== */
+:root {
+    --background: #f5f4ef;
+    --foreground: #171717;
+    --muted: #777777;
+    --border: #d4d3ce;
+    --red: #e00000;
+    --yellow: #ffed00;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.6s ease,
+                color 0.6s ease;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    color: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+::selection {
+    background: #171717;
+    color: #ffffff;
+}
+
+/* ========================================
+   02. Announcement Bar
+======================================== */
+#announcement {
+    background: #171717;
+    color: #ffffff;
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    transition: background-color 0.4s ease,
+                color 0.4s ease;
+}
+
+/* ========================================
+   03. HEeader & Nvigation
+======================================== */
+#header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 4%;
+    border-bottom: 1px solid var(--border);
+}
+
+#logo {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -1.2px;
+}
+
+#header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+#header nav button {
+    background: transparent;
+    border: none;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+#header nav button:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* ========================================
+   04. Campaign/Hero Sect
+======================================== */
+#hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 80vh;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-image {
+    position: relative;
+    min-height: 600px;
+    overflow: hidden;
+    background-color: #deddd7;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    object-fit: cover;
+    object-position: center;
+    transition: filter 0.6s ease,
+                transform 0.6s ease;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 8%;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+.hero-content h1 {
+    font-size: clamp(48px, 6.5vw, 120px);
+    line-height: 0.88;
+    font-weight: 900;
+    letter-spacing: -0.075em;
+}
+
+.hero-description {
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 35px 0;
+}
+
+.primary-button {
+    display: inline-block;
+    background: transparent;
+    border: 1px solid var(--foreground);
+    padding: 17px 30px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    transition: background-color 0.25s ease,
+                color 0.25s ease;
+}
+
+.primary-button:hover {
+    background: var(--foreground);
+    color: var(--background);
+}
+
+/* ========================================
+   05. Promo Sect
+======================================== */
+#promotion {
+    text-align: center;
+    padding: 100px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+#promotion > p:first-child {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+#promotion h2 {
+    font-size: clamp(35px, 6vw, 90px);
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    margin: 20px 0;
+}
+
+#promotion p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+#promotion button {
+    margin-top: 30px;
+}
+
+/* ========================================
+   06. Product Collection
+======================================== */
+#collection {
+    padding: 70px 4% 100px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.section-heading p {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 50px;
+}
+
+.product {
+    min-width: 0;
+}
+
+.product-image {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: #e5e4df;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease,
+                filter 0.5s ease;
+}
+
+.product-image:hover img {
+    transform: scale(1.05);
+}
+
+.discount {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 8px 11px;
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.product-information {
+    padding: 18px 0;
+}
+
+.product-information h3 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    margin-bottom: 10px;
+}
+
+.product-price {
+    font-size: 13px;
+}
+
+.product-price s {
+    color: var(--muted);
+    margin-right: 10px;
+}
+
+.add-to-bag {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--foreground);
+    background: transparent;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    transition: background-color 0.25s ease,
+                color 0.25s ease;
+}
+
+.add-to-bag:hover {
+    background: var(--foreground);
+    color: var(--background);
+}
+
+/* ========================================
+   07. Brand Statement
+======================================== */
+#about {
+    text-align: center;
+    padding: 130px 20px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+#about h2 {
+    font-size: clamp(45px, 9vw, 130px);
+    font-weight: 900;
+    letter-spacing: -0.075em;
+    margin-bottom: 35px;
+}
+
+#about p:not(.eyebrow) {
+    max-width: 500px;
+    margin: 15px auto;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+#about button {
+    margin-top: 30px;
+}
+
+/* ========================================
+   08. Newsletter
+======================================== */
+#newsletter {
+    padding: 80px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+#newsletter h2 {
+    font-size: clamp(28px, 4vw, 60px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    margin-bottom: 15px;
+}
+
+#newsletter p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+#newsletter button {
+    margin-top: 25px;
+}
+
+/* ========================================
+   09. Footer
+======================================== */
+#footer {
+    padding: 50px 4% 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.footer-brand h2 {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    margin-bottom: 10px;
+}
+
+.footer-brand p {
+    font-size: 12px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+.footer-links button {
+    border: none;
+    background: transparent;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+.footer-links button:hover {
+    text-decoration: underline;
+}
+
+.copyright {
+    width: 100%;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+/* ========================================
+   10. Advertisement Container
+======================================== */
+#popup-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* ========================================
+   11. General Pop Up Style
+======================================== */
+.popup {
+    position: absolute;
+    width: 340px;
+    max-width: calc(100vw - 20px);
+    max-height: calc(100vh - 20px);
+    overflow-y: auto;
+
+    background: #ffffff;
+    color: #171717;
+    border: 1px solid #171717;
+
+    box-shadow: 5px 8px 25px rgba(0, 0, 0, 0.2);
+
+    pointer-events: auto;
+
+    animation: popupEntrance 0.3s ease-out;
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 9px 12px;
+
+    background: #171717;
+    color: #ffffff;
+
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.close-popup {
+    background: transparent;
+    border: none;
+    color: inherit;
+
+    font-size: 23px;
+    line-height: 1;
+
+    min-width: 28px;
+    min-height: 28px;
+}
+
+.close-popup:hover {
+    opacity: 0.6;
+}
+
+.popup-content {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.popup-content h2 {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -1px;
+    overflow-wrap: break-word;
+    margin-bottom: 15px;
+}
+
+.popup-content p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.popup-buy {
+    width: 100%;
+    padding: 13px 10px;
+
+    background: #171717;
+    color: #ffffff;
+
+    border: 1px solid #171717;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.popup-buy:hover {
+    background: #ffffff;
+    color: #171717;
+}
+
+/* ========================================
+   12. S1 - Invitation
+======================================== */
+body.stage-1 {
+    --background: #f5f4ef;
+    --foreground: #171717;
+    --border: #d4d3ce;
+}
+
+/* ========================================
+   13. S2 - Enticing
+======================================== */
+body.stage-2 {
+    --background: #eeede7;
+    --foreground: #171717;
+    --border: #c9c8c2;
+}
+
+body.stage-2 #announcement {
+    background: #363630;
+    color: #ffffff;
+}
+
+.popup-stage-2 {
+    width: 360px;
+    background: #f9f8f4;
+    border: 1px solid #171717;
+}
+
+.popup-stage-2 .popup-header {
+    background: #f9f8f4;
+    color: #171717;
+    border-bottom: 1px solid #d4d3ce;
+}
+
+.popup-stage-2 .popup-content {
+    padding: 35px 25px;
+}
+
+.popup-stage-2 .popup-content h2 {
+    font-size: 30px;
+    letter-spacing: -1.5px;
+}
+
+/* ========================================
+   14. S3 — Urgency
+
+   Aggressive sales colours and typography.
+======================================== */
+body.stage-3 {
+    --background: #fff9d6;
+    --foreground: #171717;
+    --border: #d3c664;
+}
+
+body.stage-3 #announcement {
+    background: #e00000;
+    color: #ffffff;
+    font-weight: 900;
+}
+
+body.stage-3 .discount {
+    background: #e00000;
+    color: #ffffff;
+    font-weight: 900;
+}
+
+body.stage-3 .product-price {
+    color: #e00000;
+    font-weight: 800;
+}
+
+body.stage-3 .primary-button,
+body.stage-3 .add-to-bag {
+    background: #ffed00;
+    color: #e00000;
+    border: 2px solid #e00000;
+    font-weight: 900;
+}
+
+.popup-stage-3 {
+    width: 320px;
+    background: #ffed00;
+    color: #e00000;
+    border: 3px solid #e00000;
+    box-shadow: 6px 6px 0 #171717;
+}
+
+.popup-stage-3 .popup-header {
+    background: #e00000;
+    color: #ffffff;
+    font-weight: 900;
+}
+
+.popup-stage-3 .popup-content h2 {
+    font-family: Impact, Arial, sans-serif;
+    font-size: 38px;
+    letter-spacing: -0.5px;
+}
+
+.popup-stage-3 .popup-content p {
+    color: #171717;
+    font-weight: 700;
+}
+
+.popup-stage-3 .popup-buy {
+    background: #e00000;
+    color: #ffffff;
+    border: 2px solid #171717;
+    font-weight: 900;
+}
+
+.popup-stage-3 .popup-buy:hover {
+    background: #171717;
+    color: #ffed00;
+}
+
+/* ========================================
+   15. S4 — Commodification
+======================================== */
+body.stage-4 {
+    --background: #e00000;
+    --foreground: #ffffff;
+    --border: #171717;
+    --muted: #ffb0b0;
+}
+
+body.stage-4 #announcement {
+    background: #ffed00;
+    color: #e00000;
+    font-weight: 900;
+}
+
+body.stage-4 #logo {
+    font-family: Impact, Arial, sans-serif;
+    font-size: 30px;
+    letter-spacing: 0;
+}
+
+body.stage-4 .hero-content h1 {
+    color: #ffed00;
+    text-shadow: 5px 5px #171717;
+}
+
+body.stage-4 .product-image img,
+body.stage-4 .hero-image img {
+    filter: grayscale(100%) contrast(180%);
+}
+
+body.stage-4 .discount {
+    background: #ffed00;
+    color: #171717;
+    font-weight: 900;
+    font-size: 18px;
+    transform: rotate(-8deg);
+}
+
+body.stage-4 .primary-button,
+body.stage-4 .add-to-bag {
+    background: #171717;
+    color: #ffed00;
+    border: 2px solid #ffed00;
+    font-weight: 900;
+}
+
+.popup-stage-4 {
+    width: 350px;
+    background: #e00000;
+    color: #ffffff;
+    border: 4px solid #171717;
+    box-shadow: 8px 8px 0 #ffed00;
+}
+
+.popup-stage-4 .popup-header {
+    background: #171717;
+    color: #ffed00;
+    font-weight: 900;
+}
+
+.popup-stage-4 .popup-content h2 {
+    font-family: Impact, Arial, sans-serif;
+    font-size: 40px;
+    letter-spacing: 0;
+    text-shadow: 3px 3px #171717;
+}
+
+.popup-stage-4 .popup-content p {
+    font-weight: 700;
+}
+
+.popup-stage-4 .popup-buy {
+    background: #ffed00;
+    color: #171717;
+    border: 3px solid #171717;
+    font-weight: 900;
+}
+
+.popup-stage-4:nth-child(3n + 1) {
+    background: #ffed00;
+    color: #e00000;
+    transform: rotate(3deg);
+}
+
+.popup-stage-4:nth-child(3n + 1) h2 {
+    text-shadow: none;
+}
+
+/* ========================================
+   16. S5 — Consumption
+======================================== */
+body.stage-5 {
+    --background: #080808;
+    --foreground: #ff2525;
+    --border: #ff2525;
+    --muted: #aaaaaa;
+}
+
+body.stage-5 #storefront {
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent 0px,
+        transparent 35px,
+        rgba(255, 0, 0, 0.12) 35px,
+        rgba(255, 0, 0, 0.12) 70px
+    );
+}
+
+body.stage-5 #announcement {
+    background: #e00000;
+    color: #ffffff;
+    font-family: Impact, Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+body.stage-5 #logo {
+    font-family: Impact, Arial, sans-serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+}
+
+body.stage-5 .hero-content h1 {
+    font-family: Impact, Arial, sans-serif;
+    color: #ff2525;
+    letter-spacing: -2px;
+    text-shadow: 5px 5px #ffed00;
+    animation: textDistortion 2s infinite alternate;
+}
+
+body.stage-5 .product-image img,
+body.stage-5 .hero-image img {
+    filter: grayscale(100%)
+            contrast(300%)
+            brightness(0.6);
+}
+
+body.stage-5 .discount {
+    background: #ffed00;
+    color: #e00000;
+    font-family: Impact, Arial, sans-serif;
+    font-size: 25px;
+    transform: rotate(-12deg);
+}
+
+body.stage-5 .primary-button,
+body.stage-5 .add-to-bag {
+    background: #e00000;
+    color: #ffffff;
+    border: 3px solid #ffed00;
+    font-weight: 900;
+}
+
+.popup-stage-5 {
+    width: 370px;
+    background: #080808;
+    color: #ff2525;
+    border: 4px solid #ff2525;
+    box-shadow: 7px 7px 0 #ffed00;
+
+    animation: popupEntrance 0.2s ease-out;
+}
+
+.popup-stage-5 .popup-header {
+    background: #ff2525;
+    color: #080808;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.popup-stage-5 .popup-content {
+    padding: 25px 15px;
+}
+
+.popup-stage-5 .popup-content h2 {
+    font-family: Impact, Arial, sans-serif;
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: 0;
+}
+
+.popup-stage-5 .popup-content p {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.popup-stage-5 .popup-buy {
+    background: #ff2525;
+    color: #ffffff;
+    border: 2px solid #ffed00;
+    font-family: Impact, Arial, sans-serif;
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.popup-stage-5 .popup-buy:hover {
+    background: #ffed00;
+    color: #171717;
+}
+
+/* Variation between mass-produced advertisements */
+.popup-stage-5:nth-child(4n) {
+    background: #ffed00;
+    color: #e00000;
+    border-color: #171717;
+    transform: rotate(-4deg);
+}
+
+.popup-stage-5:nth-child(4n + 1) {
+    background: #e00000;
+    color: #ffffff;
+    border-color: #ffed00;
+    transform: rotate(4deg);
+}
+
+.popup-stage-5:nth-child(4n + 2) {
+    background: #ffffff;
+    color: #171717;
+    border-color: #e00000;
+    transform: rotate(-2deg);
+}
+
+.popup-stage-5:nth-child(4n + 3) {
+    background: #080808;
+    color: #ffed00;
+    transform: rotate(2deg);
+}
+
+/* ========================================
+   17. Urgent Promo Banner
+======================================== */
+#urgent-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+
+    background: #ffed00;
+    color: #e00000;
+
+    padding: 12px 0;
+
+    border-top: 3px solid #171717;
+
+    overflow: hidden;
+    white-space: nowrap;
+
+    z-index: 1100;
+    pointer-events: none;
+}
+
+#urgent-message {
+    display: inline-block;
+    min-width: 100%;
+    padding-left: 100%;
+
+    font-family: Impact, Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    animation: scrollingBanner 8s linear infinite;
+}
+
+body.stage-4 #urgent-banner {
+    background: #171717;
+    color: #ffed00;
+    border-color: #ffed00;
+}
+
+body.stage-4 #urgent-message {
+    animation-duration: 5s;
+    font-size: 32px;
+}
+
+body.stage-5 #urgent-banner {
+    background: #e00000;
+    color: #ffffff;
+    border-color: #ffed00;
+}
+
+body.stage-5 #urgent-message {
+    animation-duration: 3s;
+    font-size: 38px;
+}
+
+/* ========================================
+   18. Chaos
+======================================== */
+#chaos-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    z-index: 900;
+
+    pointer-events: none;
+}
+
+#chaos-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.chaos-message {
+    position: absolute;
+
+    display: block;
+    white-space: nowrap;
+
+    font-family: Impact, Arial, sans-serif;
+    font-weight: 900;
+
+    color: #ffed00;
+
+    text-shadow:
+        3px 3px #e00000,
+        -2px -2px #171717;
+
+    user-select: none;
+
+    animation: chaosEntrance 0.3s ease-out;
+}
+
+.chaos-message:nth-child(3n) {
+    color: #e00000;
+    text-shadow: 3px 3px #ffffff;
+}
+
+.chaos-message:nth-child(3n + 1) {
+    color: #ffffff;
+    text-shadow: 3px 3px #e00000;
+}
+
+.chaos-message:nth-child(5n) {
+    background: #ffed00;
+    color: #171717;
+    text-shadow: none;
+    padding: 5px 10px;
+}
+
+/* ========================================
+   19. S6 — Afermath
+======================================== */
+body.stage-6 {
+    background: #101010;
+    color: #171717;
+}
+
+#ending {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 60px 20px;
+
+    animation: endingReveal 1.5s ease;
+}
+
+/* ========================================
+   20. Final Receipt
+======================================== */
+#receipt {
+    position: relative;
+
+    width: 100%;
+    max-width: 420px;
+
+    background: #f0ede4;
+    color: #171717;
+
+    padding: 40px 30px;
+
+    font-family: "Courier New", Courier, monospace;
+
+    box-shadow: 0 10px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Serrated receipt-paper edge */
+#receipt::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+
+    width: 100%;
+    height: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f0ede4 25%,
+            transparent 25%
+        ) -10px 0,
+
+        linear-gradient(
+            225deg,
+            #f0ede4 25%,
+            transparent 25%
+        ) -10px 0;
+
+    background-size: 20px 20px;
+}
+
+.receipt-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.receipt-header h2 {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+.receipt-header p {
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+#receipt hr {
+    border: none;
+    border-top: 1px dashed #777777;
+    margin: 20px 0;
+}
+
+.receipt-information {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 15px;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.receipt-row span:last-child {
+    text-align: right;
+    font-weight: 700;
+}
+
+.receipt-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 15px;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.receipt-total strong {
+    font-size: 18px;
+}
+
+.receipt-message {
+    text-align: center;
+    padding: 15px 0 25px;
+}
+
+.receipt-message p {
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.receipt-message h2 {
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    margin: 15px 0 25px;
+}
+
+/* Decorative barcode */
+#barcode {
+    width: 80%;
+    height: 55px;
+    margin: 10px auto;
+
+    background: repeating-linear-gradient(
+        to right,
+        #171717 0px,
+        #171717 2px,
+        transparent 2px,
+        transparent 4px,
+        #171717 4px,
+        #171717 8px,
+        transparent 8px,
+        transparent 10px,
+        #171717 10px,
+        #171717 11px,
+        transparent 11px,
+        transparent 15px
+    );
+}
+
+#restart-button {
+    margin-top: 45px;
+
+    padding: 13px 25px;
+
+    background: transparent;
+    color: #aaaaaa;
+
+    border: 1px solid #555555;
+
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    transition: color 0.3s ease,
+                border-color 0.3s ease;
+}
+
+#restart-button:hover {
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+/* ========================================
+   21. Animations
+======================================== */
+/* Pop-up entrance */
+@keyframes popupEntrance {
+
+    from {
+        opacity: 0;
+        scale: 0.85;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+
+}
+
+/* Moving advertisement banner */
+@keyframes scrollingBanner {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* Distorted campaign typography */
+@keyframes textDistortion {
+    0% {
+        transform: skewX(0deg);
+        letter-spacing: -2px;
+    }
+    50% {
+        transform: skewX(-5deg);
+        letter-spacing: 1px;
+    }
+    100% {
+        transform: skewX(3deg);
+        letter-spacing: -3px;
+    }
+}
+
+/* Decorative advertisement entrance */
+@keyframes chaosEntrance {
+    from {
+        opacity: 0;
+        scale: 0.5;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+/* Final scene reveal */
+@keyframes endingReveal {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   22. Responsive Design (Tablet)
+======================================== */
+@media screen and (max-width: 1024px) {
+    .hero-image {
+        min-height: 500px;
+    }
+    .hero-content {
+        padding: 50px 7%;
+    }
+    .hero-content h1 {
+        font-size: clamp(40px, 6.5vw, 85px);
+    }
+    .product-grid {
+        column-gap: 15px;
+        row-gap: 35px;
+    }
+    .footer-links {
+        gap: 15px;
+    }
+}
+
+/* ========================================
+   23. Responsive Design (Moile)
+======================================== */
+@media screen and (max-width: 768px) {
+    #announcement {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+    #header {
+        padding: 20px;
+    }
+    #logo {
+        font-size: 17px;
+    }
+    #header nav {
+        gap: 15px;
+    }
+    #header nav button {
+        font-size: 10px;
+        letter-spacing: 0.5px;
+    }
+    #hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+    .hero-image {
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+    }
+    .hero-content {
+        padding: 60px 25px;
+    }
+    .hero-content h1 {
+        font-size: clamp(48px, 12vw, 100px);
+    }
+    .hero-description {
+        margin: 25px 0;
+    }
+    #promotion {
+        padding: 70px 20px;
+    }
+    #collection {
+        padding: 50px 20px 70px;
+    }
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 15px;
+        row-gap: 35px;
+    }
+    .product-information h3 {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+    .product-price {
+        font-size: 12px;
+    }
+    .add-to-bag {
+        font-size: 9px;
+        padding: 12px 5px;
+    }
+    #about {
+        padding: 90px 20px;
+    }
+    #newsletter {
+        padding: 60px 20px;
+    }
+    #footer {
+        flex-direction: column;
+        padding: 40px 20px;
+    }
+    .footer-links {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* Mobile advertisements */
+    .popup {
+        width: 280px;
+        max-width: calc(100vw - 20px);
+    }
+    .popup-content {
+        padding: 22px 15px;
+    }
+    .popup-content h2 {
+        font-size: 25px;
+    }
+    .popup-content p {
+        font-size: 12px;
+        margin-bottom: 18px;
+    }
+    .popup-stage-2 .popup-content {
+        padding: 25px 15px;
+    }
+    .popup-stage-3 .popup-content h2 {
+        font-size: 32px;
+    }
+    .popup-stage-4 .popup-content h2 {
+        font-size: 34px;
+    }
+    .popup-stage-5 .popup-content h2 {
+        font-size: 36px;
+    }
+    .popup-stage-5 .popup-buy {
+        font-size: 16px;
+    }
+    body.stage-4 #logo,
+    body.stage-5 #logo {
+        font-size: 20px;
+    }
+    body.stage-5 #announcement {
+        font-size: 14px;
+    }
+    #urgent-message,
+    body.stage-4 #urgent-message,
+    body.stage-5 #urgent-message {
+        font-size: 24px;
+    }
+    #receipt {
+        padding: 35px 25px;
+    }
+}
+
+/* ========================================
+   24. Responsive Design — S Mobile
+======================================== */
+@media screen and (max-width: 380px) {
+    #header {
+        padding: 15px;
+    }
+    #header nav {
+        gap: 10px;
+    }
+    #logo {
+        font-size: 14px;
+    }
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-content h1 {
+        font-size: 48px;
+    }
+    .receipt-row {
+        font-size: 10px;
+    }
+    .receipt-message h2 {
+        font-size: 25px;
+    }
+}
+
+/* ========================================
+   25. Reduced Motion Accessibility
+======================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    #urgent-message {
+        padding-left: 15px;
+        white-space: normal;
+    }
+}
+
+/* ========================================
+   26. Pop Up Variants (replaces nth-child)
+======================================== */
+/* Stage 4 — variants 0 and 3 stay red (the default) */
+.popup-stage-4[data-variant="1"] {
+    background: #ffffff;
+    color: #171717;
+    transform: rotate(-3deg);
+}
+.popup-stage-4[data-variant="2"] {
+    background: #ffed00;
+    color: #e00000;
+    transform: rotate(3deg);
+}
+.popup-stage-4[data-variant="1"] h2,
+.popup-stage-4[data-variant="2"] h2 {
+    text-shadow: none;
+}
+
+/* S5 — four mass-produced variants */
+.popup-stage-5[data-variant="0"] {
+    background: #080808;
+    color: #ffed00;
+    transform: rotate(2deg);
+}
+.popup-stage-5[data-variant="1"] {
+    background: #ffed00;
+    color: #e00000;
+    border-color: #171717;
+    transform: rotate(-4deg);
+}
+.popup-stage-5[data-variant="2"] {
+    background: #e00000;
+    color: #ffffff;
+    border-color: #ffed00;
+    transform: rotate(4deg);
+}
+.popup-stage-5[data-variant="3"] {
+    background: #ffffff;
+    color: #171717;
+    border-color: #e00000;
+    transform: rotate(-2deg);
+}
+
+/* ========================================
+   27. Pop-up Extras: Timer, Pressure, etc.
+======================================== */
+.popup .popup-content p.popup-timer {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: -8px 0 18px;
+}
+.fake-timer {
+    display: inline-block;
+    min-width: 5ch;
+    padding: 2px 6px;
+    border: 1px solid currentColor;
+    font-variant-numeric: tabular-nums;
+}
+.popup .popup-content p.popup-pressure {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin: -8px 0 18px;
+    opacity: 0.85;
+}
+
+/* ========================================
+   28. Feature Advertisements (Staged Events)
+======================================== */
+.popup-feature {
+    width: min(540px, calc(100vw - 20px)) !important;
+    transform: none !important;
+}
+.popup-feature .popup-content {
+    padding: 40px 25px !important;
+}
+.popup-feature .popup-content h2 {
+    font-size: clamp(34px, 8vw, 56px) !important;
+}
+
+/* ========================================
+   29. S2 Toast Entrance
+======================================== */
+.popup-stage-2 {
+    animation: toastSlideIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        translate: 40px 0;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* ========================================
+   30. Stage Transitions
+======================================== */
+/* A shake when a new stage begins.
+   Applied to #storefront (not <body>) so position: fixed
+   advertisements are not affected. */
+
+body.stage-shift #storefront {
+    animation: stageShake 0.5s ease;
+}
+@keyframes stageShake {
+    0%, 100% { transform: translateX(0); }
+    20%      { transform: translateX(-10px); }
+    40%      { transform: translateX(10px); }
+    60%      { transform: translateX(-6px); }
+    80%      { transform: translateX(6px); }
+}
+
+/* ========================================
+   31. Storefront feedback animations
+======================================== */
+/* Bag counter jumps when something is added */
+#bag-button.bag-pulse {
+    animation: bagPulse 0.4s ease;
+}
+@keyframes bagPulse {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* Cloned product cards */
+.product.clone {
+    animation: popupEntrance 0.3s ease-out;
+}
+
+body.stage-4 .product.clone:nth-child(3n) {
+    transform: rotate(-1.5deg);
+}
+
+body.stage-5 .product.clone:nth-child(3n) {
+    transform: rotate(-2.5deg);
+}
+
+body.stage-5 .product.clone:nth-child(3n + 1) {
+    transform: rotate(2.5deg);
+}
+
+/* ========================================
+   32. Reciept Print
+======================================== */
+/* Lines of the receipt appear one after another,
+   like a thermal printer. Delays are set in JavaScript. */
+.print-line {
+    opacity: 0;
+    animation: printLine 0.3s ease forwards;
+}
+
+@keyframes printLine {
+    from {
+        opacity: 0;
+        translate: 0 -4px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* ========================================
+   33. Small Screen + Reduced Motion
+======================================== */
+@media screen and (max-width: 380px) {
+    #header nav button {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .print-line {
+        opacity: 1 !important;
+    }
+}
+
+/* ========================================
+   34. Enough
+======================================== */
+/* The endgame */
+.popup-enough {
+    background: #f0ede4 !important;
+    color: #171717 !important;
+    border: 1px solid #171717 !important;
+    box-shadow: 0 10px 60px rgba(0, 0, 0, 0.55) !important;
+    animation: endingReveal 1s ease;
+}
+
+.popup-enough .popup-header {
+    background: #171717 !important;
+    color: #f0ede4 !important;
+}
+
+.popup-enough .popup-content h2 {
+    font-family: "Courier New", Courier, monospace !important;
+    letter-spacing: -2px !important;
+    text-shadow: none !important;
+}
+
+.popup-enough .popup-content p {
+    color: #171717 !important;
+    font-family: "Courier New", Courier, monospace !important;
+    font-weight: 400 !important;
+}
+
+.popup-enough .popup-buy {
+    background: #171717 !important;
+    color: #f0ede4 !important;
+    border: 1px solid #171717 !important;
+    font-family: "Courier New", Courier, monospace !important;
+    font-size: 13px !important;
+    letter-spacing: 2px !important;
+}
+
+.popup-enough .popup-buy:hover {
+    background: #f0ede4 !important;
+    color: #171717 !important;
+}
+
+/* ========================================
+   35. The Calm
+======================================== */
+.popup {
+    transition: opacity 0.2s ease;
+}
+
+body.calming #popup-container {
+    opacity: 1;
+    transition: none;
+}
+
+body.calming .popup:not(.popup-enough) {
+    opacity: 0.2;
+    transition: opacity 4s ease;
+}
+
+/* A quiet line that appears while the advertising fades. */
+#calm-hint {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: 1200;
+    max-width: calc(100vw - 40px);
+    padding: 18px 26px;
+    background: rgba(8, 8, 8, 0.88);
+    color: #f0ede4;
+    font-family: "Courier New", Courier, monospace;
+    font-size: clamp(13px, 3vw, 20px);
+    letter-spacing: 3px;
+    text-align: center;
+    pointer-events: none;
+    animation: endingReveal 2s ease;
+}
+
+/* ========================================
+   36. THE "ENOUGH." ADVERTISEMENT
+======================================== */
+/* The actual endgame */
+
+.popup-enough {
+    background: #f0ede4 !important;
+    color: #171717 !important;
+    border: 1px solid #171717 !important;
+    box-shadow: 0 10px 60px rgba(0, 0, 0, 0.55) !important;
+    animation: endingReveal 1s ease;
+}
+
+.popup-enough .popup-header {
+    background: #171717 !important;
+    color: #f0ede4 !important;
+}
+
+.popup-enough .popup-content h2 {
+    font-family: "Courier New", Courier, monospace !important;
+    letter-spacing: -2px !important;
+    text-shadow: none !important;
+}
+
+.popup-enough .popup-content p {
+    color: #171717 !important;
+    font-family: "Courier New", Courier, monospace !important;
+    font-weight: 400 !important;
+}
+
+.popup-enough .popup-buy {
+    background: #171717 !important;
+    color: #f0ede4 !important;
+    border: 1px solid #171717 !important;
+    font-family: "Courier New", Courier, monospace !important;
+    font-size: 13px !important;
+    letter-spacing: 2px !important;
+}
+
+.popup-enough .popup-buy:hover {
+    background: #f0ede4 !important;
+    color: #171717 !important;
+}
